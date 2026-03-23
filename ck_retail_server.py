@@ -15,7 +15,7 @@ STOCK_DASHBOARD: STORE_NAME, DEPARTMENT, BILLDATE, BILLMONTH, WEEK, TOTAL_STK_Q,
 GM = (NETAMT-TAXAMT-COSTAMT)/(NETAMT-TAXAMT)*100
 ST = BILLQTY/(BILLQTY+TOTAL_STK_Q)*100
 """
-from fastapi import FastAPI, HTTPException, Depends, FileResponse
+from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
