@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pandas
+numpy
+snowflake-connector-python
+python-multipart
