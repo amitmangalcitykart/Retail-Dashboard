@@ -70,7 +70,6 @@ SF_CONFIG = {
 CLAUDE_KEY   = os.environ.get("ANTHROPIC_API_KEY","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")
 CLAUDE_MODEL = "claude-sonnet-4-6"
 CACHE_DIR    = "cache_ck"
-PORT         = 8005
 JWT_SECRET   = "CityKart_v71_RetailIntelligence_2024_Secure"
 
 # ── 6 ROLES ───────────────────────────────────────────────
@@ -655,9 +654,6 @@ class NaNSafeResponse(_JSONResponse):
                          separators=(",",":")).encode("utf-8")
 
 app = FastAPI(title="CityKart v7.1", default_response_class=NaNSafeResponse)
-@app.get("/")
-def home():
-    return FileResponse("ck_retail_dashboard.html")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 class LoginReq(BaseModel):
@@ -1024,6 +1020,8 @@ if __name__ == "__main__":
     print("  SSG: CY_SALES/LY_SALES/SSG_SALES/SSG_QTY schema ✓")
     print("  Stock: TOTAL_STK_Q/TOTAL_STK_V ✓")
     print("  Active stores: counted from SALES distinct ✓")
-    print(f"  Port: {PORT} → http://localhost:{PORT}")
+    print(f"  Running on Port: {PORT}")
     print("="*65)
-    uvicorn.run(app, host="0.0.0.0", port=PORT, workers=1)
+
+    if __name__ == "__main__":
+        uvicorn.run(app, host="0.0.0.0", port=PORT)
